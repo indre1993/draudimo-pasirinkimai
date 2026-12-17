@@ -327,6 +327,10 @@ p{margin:0 0 1em;text-wrap:pretty}
   @keyframes banga{0%{opacity:0}8%{opacity:1}35%,100%{opacity:0}}
   .taskas{transform-box:fill-box;animation:taskas 1.2s ease-in-out infinite;animation-delay:var(--d)}
   @keyframes taskas{0%,60%,100%{transform:none}30%{transform:translateY(-7px)}}
+  .lupa{animation:lupa 8s cubic-bezier(.65,0,.35,1) infinite both}
+  @keyframes lupa{0%,10%{transform:none}80%{transform:translateY(220px)}100%{transform:none}}
+  .euras{opacity:.25;animation:euras 8s ease-out infinite both;animation-delay:var(--d)}
+  @keyframes euras{0%{opacity:.25}4%,40%{opacity:1}46%,100%{opacity:.25}}
   .korteles.laukia .ikona *{stroke-dasharray:1;stroke-dashoffset:1}
   .korteles.rodo .ikona *{stroke-dasharray:1;animation:piesti 1.2s cubic-bezier(.23,1,.32,1) both;animation-delay:var(--d,0s)}
   @keyframes piesti{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -398,6 +402,7 @@ p{margin:0 0 1em;text-wrap:pretty}
   .baimes .vidus,.eiga .vidus,.apie .vidus,.dovana .vidus,.kontaktai .vidus{grid-template-columns:1fr}
   .baimes-foto{position:relative;top:0;max-width:440px}
   .baimes-foto img{aspect-ratio:4/3;object-position:50% 25%}
+  .baimes-foto .viz{max-width:320px}
   .apie figure{order:-1;max-width:460px}
   .kontaktai figure{max-width:420px;margin:0 auto}
   .korteles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -473,7 +478,17 @@ p{margin:0 0 1em;text-wrap:pretty}
 <section class="baimes tamsu" aria-labelledby="h-baimes">
   <div class="vidus">
     <figure class="baimes-foto">
-      <img src="img/tetis-su-vaiku.jpg" width="1200" height="1798" alt="Tėtis namuose iškėlęs mažą vaiką, abu juokiasi" loading="lazy">
+      <svg class="viz" viewBox="0 0 450 600" role="img" aria-label="Piešinys: didinamasis stiklas slenka per sutarties eilutes, ir prie kiekvienos užsidega euro ženklas">
+        <circle cx="225" cy="300" r="200" fill="#AEC4D2" opacity=".08"/>
+        <rect x="70" y="80" width="310" height="420" rx="8" fill="#EEF3F6"/>
+        <text x="100" y="140" font-size="36" fill="#322215" class="serif">Sutartis</text>
+        <line x1="100" y1="158" x2="350" y2="158" stroke="#322215" stroke-width="1.5" opacity=".3"/>
+        <line x1="100" y1="200" x2="250" y2="200" stroke="#AEC4D2" stroke-width="8" stroke-linecap="round"/><g class="euras" style="--d:0.80s"><circle cx="330" cy="200" r="15" fill="#A37A5A"/><text x="330" y="206" font-size="17" font-weight="700" fill="#322215" text-anchor="middle">€</text></g><line x1="100" y1="255" x2="220" y2="255" stroke="#AEC4D2" stroke-width="8" stroke-linecap="round"/><g class="euras" style="--d:2.20s"><circle cx="330" cy="255" r="15" fill="#A37A5A"/><text x="330" y="261" font-size="17" font-weight="700" fill="#322215" text-anchor="middle">€</text></g><line x1="100" y1="310" x2="260" y2="310" stroke="#AEC4D2" stroke-width="8" stroke-linecap="round"/><g class="euras" style="--d:3.60s"><circle cx="330" cy="310" r="15" fill="#A37A5A"/><text x="330" y="316" font-size="17" font-weight="700" fill="#322215" text-anchor="middle">€</text></g><line x1="100" y1="365" x2="210" y2="365" stroke="#AEC4D2" stroke-width="8" stroke-linecap="round"/><g class="euras" style="--d:5.00s"><circle cx="330" cy="365" r="15" fill="#A37A5A"/><text x="330" y="371" font-size="17" font-weight="700" fill="#322215" text-anchor="middle">€</text></g><line x1="100" y1="420" x2="240" y2="420" stroke="#AEC4D2" stroke-width="8" stroke-linecap="round"/><g class="euras" style="--d:6.40s"><circle cx="330" cy="420" r="15" fill="#A37A5A"/><text x="330" y="426" font-size="17" font-weight="700" fill="#322215" text-anchor="middle">€</text></g>
+        <g class="lupa">
+          <circle cx="330" cy="200" r="44" fill="#fff" fill-opacity=".12" stroke="#A37A5A" stroke-width="7"/>
+          <line x1="362" y1="232" x2="398" y2="268" stroke="#A37A5A" stroke-width="11" stroke-linecap="round"/>
+        </g>
+      </svg>
     </figure>
     <div>
       <h2 id="h-baimes">Ko bijo tėvai, kai kalba pasisuka apie kaupimą</h2>
