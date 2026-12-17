@@ -1,0 +1,25 @@
+# Paieškos sistemos
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI robotai
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Visi kiti
+User-agent: *
+Allow: /
+
+Sitemap: https://draudimo-pasirinkimai.vercel.app/sitemap.xml
