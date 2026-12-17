@@ -331,6 +331,10 @@ p{margin:0 0 1em;text-wrap:pretty}
   @keyframes lupa{0%,10%{transform:none}80%{transform:translateY(220px)}100%{transform:none}}
   .euras{opacity:.25;animation:euras 8s ease-out infinite both;animation-delay:var(--d)}
   @keyframes euras{0%{opacity:.25}4%,40%{opacity:1}46%,100%{opacity:.25}}
+  .juosta{transform-box:fill-box;transform-origin:0 50%;animation:juosta 8s cubic-bezier(.23,1,.32,1) infinite both;animation-delay:var(--d)}
+  @keyframes juosta{0%,6%{transform:scaleX(0)}22%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+  .rodykle{animation:rodykle 1.8s ease-in-out infinite}
+  @keyframes rodykle{0%,100%{transform:none}50%{transform:translateY(-8px)}}
   .korteles.laukia .ikona *{stroke-dasharray:1;stroke-dashoffset:1}
   .korteles.rodo .ikona *{stroke-dasharray:1;animation:piesti 1.2s cubic-bezier(.23,1,.32,1) both;animation-delay:var(--d,0s)}
   @keyframes piesti{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -690,7 +694,21 @@ p{margin:0 0 1em;text-wrap:pretty}
 
 <section class="dovana" aria-labelledby="h-dovana">
   <div class="vidus">
-    <img src="img/namelis.jpg" width="1400" height="933" alt="Medinis namelis ir keturios medinės figūrėlės, tarsi tėvai su dviem vaikais" loading="lazy">
+    <svg class="viz" viewBox="0 0 600 400" role="img" aria-label="Piešinys: šeimos apsaugos planuoklė, kurioje pildosi išlaidos, paskolos ir turima apsauga">
+      <circle cx="300" cy="200" r="190" fill="#EEF3F6" opacity=".6"/>
+      <rect x="160" y="30" width="280" height="340" rx="8" fill="#fff" stroke="#322215" stroke-width="2.5"/>
+      <text x="190" y="88" font-size="34" fill="#322215" class="serif">Planuoklė</text>
+      <line x1="190" y1="104" x2="410" y2="104" stroke="#322215" stroke-width="1.5" opacity=".3"/>
+      <text x="190" y="140" font-size="17" fill="#322215">Išlaidos</text><rect x="190" y="152" width="220" height="14" rx="7" fill="#322215" opacity=".08"/><rect class="juosta" style="--d:0.0s" x="190" y="152" width="150" height="14" rx="7" fill="#A37A5A"/><text x="190" y="202" font-size="17" fill="#322215">Paskolos</text><rect x="190" y="214" width="220" height="14" rx="7" fill="#322215" opacity=".08"/><rect class="juosta" style="--d:0.5s" x="190" y="214" width="110" height="14" rx="7" fill="#A37A5A"/><text x="190" y="264" font-size="17" fill="#322215">Jau turite</text><rect x="190" y="276" width="220" height="14" rx="7" fill="#322215" opacity=".08"/><rect class="juosta" style="--d:1.0s" x="190" y="276" width="170" height="14" rx="7" fill="#AEC4D2"/>
+      <line x1="190" y1="312" x2="410" y2="312" stroke="#322215" stroke-width="1.5" opacity=".3"/>
+      <text x="190" y="345" font-size="19" font-weight="700" fill="#322215">Ar užtenka?</text>
+      <rect x="378" y="326" width="26" height="26" rx="6" fill="none" stroke="#322215" stroke-width="2"/>
+      <path class="varnele" style="--d:1.6s" pathLength="1" d="M384 339 l6 7 l12 -14" fill="none" stroke="#A37A5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="rodykle">
+        <circle cx="478" cy="300" r="34" fill="#A37A5A" stroke="#322215" stroke-width="2.5"/>
+        <path d="M478 282 v30 M465 300 l13 13 l13 -13 M464 320 h28" fill="none" stroke="#322215" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
     <div>
       <h2 id="h-dovana">Šeimos apsaugos planuoklė</h2>
       <p>Kiek šeimai reikėtų, jei jūsų pajamų neliktų? Planuoklėje surašote išlaidas, paskolas ir tai, ką jau turite, ir pamatote, ar apsaugos užtenka. Nemokamai, be registracijos.</p>
