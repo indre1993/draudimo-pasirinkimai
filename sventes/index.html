@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Šventėms aš jums draudžiu</title>
+<meta name="description" content="Ištraukite kortelę ir sužinokite, kas jums per šventes draudžiama.">
+<meta property="og:title" content="Šventėms aš jums draudžiu">
+<meta property="og:description" content="Ištraukite kortelę ir sužinokite, kas jums per šventes draudžiama.">
+<meta property="og:image" content="https://draudimo-pasirinkimai.vercel.app/sventes/virselis.jpg">
+<meta property="og:url" content="https://draudimo-pasirinkimai.vercel.app/sventes/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="scena.css">
+<style>
+html,body{height:100%}
+body{background:var(--blue);color:var(--brown);font:17px/1.5 InstrSans,sans-serif;overflow:hidden}
+main{position:relative;height:100%;min-height:560px;overflow:hidden;touch-action:pan-y}
+.txt{position:absolute;z-index:5;left:20px;right:20px;top:22px;text-align:center}
+h1{font:italic 400 clamp(44px,13vw,58px)/1 InstrSerif,Georgia,serif}
+.txt p{margin-top:8px}h1,.txt p{text-wrap:balance}
+nav{position:absolute;z-index:6;left:0;right:0;bottom:0;background:var(--brown);color:var(--blue);padding:14px 16px 12px;text-align:center}
+nav div{display:flex;gap:10px;justify-content:center}
+nav button{font:700 16px InstrSans,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:1.5px solid var(--blue);background:none;color:#fff;cursor:pointer}
+nav button.main{background:var(--blue);color:var(--brown)}
+nav small{display:block;margin-top:9px;font-size:14px}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.card{cursor:pointer;z-index:300}.stage .front{pointer-events:none}
+.turn{position:absolute;inset:0;transition:transform .16s ease-in}
+.cover{display:grid;place-items:center;text-align:center;color:#fff}
+.cover span{font:italic 400 112px/1.02 InstrSerif,Georgia,serif}
+.cover i{font:400 38px/1.2 InstrSans,sans-serif;display:block;margin-top:22px;color:var(--blue)}
+nav small:empty{display:none}[hidden]{display:none!important}
+@media(min-width:860px){
+ .txt{left:6vw;right:auto;top:50%;transform:translateY(-62%);width:34vw;text-align:left}
+ h1{font-size:clamp(60px,6.6vw,104px)}.txt p{font-size:20px;margin-top:20px;max-width:24em}
+}
+</style></head><body><main>
+<div class="txt"><h1 id="h">Šventėms aš jums draudžiu…</h1><p id="sub">Ištraukite kortelę ir sužinokite ką. Ratą galite pasukti ranka.</p></div>
+<div class="stage" id="stage"></div>
+<nav><div><button class="main" id="go">Traukti kortelę</button><button id="copy" hidden>Kopijuoti</button></div><small id="note"></small></nav>
+</main><script src="scena.js"></script><script>
+{
+const $=i=>document.getElementById(i), stage=$('stage'), main=document.querySelector('main'), nav=document.querySelector('nav');
+const pose=buildStage(stage,'4G7A7191-sveikinimas.png');
+const card=document.createElement('button'); card.className='card'; card.id='card';
+card.innerHTML=`<span class="sheet under" style="transform:rotate(-4deg)"></span><span class="sheet under" style="transform:rotate(3deg)"></span><span class="turn"><span class="sheet cover"><span>Palieskite mane<i>ir gausite savo šventinį draudimą</i></span></span><span class="sheet face" hidden><b></b><p></p><small></small></span></span>`;
+stage.append(card);
+const turn=card.querySelector('.turn'), cover=card.querySelector('.cover'), face=card.querySelector('.face');
+const [fb,fp,fs]=[face.querySelector('b'),face.querySelector('p'),face.querySelector('small')];
+card.setAttribute('aria-live','polite');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let deck=[], drawn=0, busy=false, angle=0, speed=.25, px=0, py=0, tx=0, ty=0, text='', drag=null, moved=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function fit(){
+  const W=main.clientWidth, H=main.clientHeight-nav.offsetHeight, wide=W>=860;
+  const top=wide?40:document.querySelector('.txt').offsetHeight+30;
+  // Dešinys petys nuotraukoje nukirptas, todėl scena visada remiasi į dešinį ekrano kraštą
+  const k=wide?Math.min((H-top)/1290,W*.6/1080):Math.max(Math.min((H-top)/1290,W/1080),W/1080*.8);
+  stage.style.transform=`translate(${W-1080*k}px,${H-1290*k}px) scale(${k})`;
+  if(!wide&&1080*k<W) stage.style.transform=`translate(${W-1080*k}px,${H-1290*k}px) scale(${k})`;
+}
+function show(b,p,s){cover.hidden=true;face.hidden=false;fb.textContent=b;fp.textContent=p;fs.textContent=s}
+async function flip(fn){turn.style.transform='scaleX(0)';await wait(calm?0:160);fn();turn.style.transform='';await wait(calm?0:160)}
+async function draw(){
+  if(busy)return; busy=true; $('copy').hidden=true; $('note').textContent='';
+  if(drawn===3){
+    drawn=0; text='Visa kita leidžiu. Gražių švenčių!';
+    await flip(()=>show('Visa kita','leidžiu. Ilsėkitės, juokitės, apkabinkite savus.','Indrė'));
+    $('h').textContent='Gražių švenčių!'; $('sub').textContent='Norite dar? Kaladėje yra ir kitų draudimų.';
+    $('go').textContent='Traukti iš naujo'; $('copy').hidden=false; fit(); busy=false; return;
+  }
+  if(!deck.length) deck=WISHES.map((w,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const i=deck.pop(); speed=calm?.25:9;
+  await flip(()=>show('Draudžiu',WISHES[i],'Galioja per visas šventes'));
+  text='Draudžiu '+WISHES[i]; drawn++;
+  $('h').textContent='Šventėms aš jums draudžiu…';
+  $('sub').textContent=drawn===3?'Trys draudimai jau yra. Dabar svarbiausia dalis.':'Išimčių nėra. Galite traukti dar vieną.';
+  $('go').textContent=drawn===3?'O kas leidžiama?':'Traukti dar vieną'; $('copy').hidden=false; fit(); busy=false;
+}
+card.onclick=()=>{if(moved<8)draw()}; $('go').onclick=draw;
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(text);$('note').textContent='Nukopijuota. Įklijuokite komentare.'}
+  catch{$('note').textContent=text}
+};
+main.addEventListener('pointerdown',e=>{drag=e.clientX;moved=0});
+addEventListener('pointermove',e=>{
+  tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;
+  if(drag!==null){const d=e.clientX-drag;drag=e.clientX;moved+=Math.abs(d);angle+=d*.006;speed=Math.max(-8,Math.min(8,d*.35))}
+});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+let last=performance.now();
+function frame(n){
+  const dt=Math.min(.05,(n-last)/1000);last=n;
+  speed+=((speed<0?-.25:.25)-speed)*Math.min(1,dt*2); if(drag===null)angle+=speed*dt;
+  px+=(tx-px)*dt*4;py+=(ty-py)*dt*4; pose(angle,n/1000,px,py); requestAnimationFrame(frame);
+}
+fit();addEventListener('resize',fit);document.fonts.ready.then(fit);
+if(calm)pose(0,0);else requestAnimationFrame(frame);
+}
+</script></body></html>

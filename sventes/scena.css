@@ -1,0 +1,25 @@
+@font-face{font-family:InstrSerif;src:url(InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:InstrSans;src:url(InstrumentSans-Regular.ttf);font-weight:400}
+@font-face{font-family:InstrSans;src:url(InstrumentSans-Bold.ttf);font-weight:700}
+:root{color-scheme:light;--blue:#AEC4D2;--brown:#322215;--caramel:#A37A5A;--pale:#c7d7e1}
+*{box-sizing:border-box;margin:0}
+/* Scena piešiama 1080 x 1300 vienetų lauke ir mažinama pagal ekraną */
+.stage{position:absolute;width:1080px;height:1300px;transform-origin:0 0}
+.stage>*{position:absolute}
+.sun{left:110px;top:-60px;width:960px;height:960px;border-radius:50%;background:var(--pale)}
+.sodas{width:300px;transform-origin:50% 0;overflow:visible}
+.sodas path{fill:none;stroke:var(--caramel);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.sodas .s{stroke-width:2}
+.me{left:-40px;top:0;width:1200px;height:1300px;pointer-events:none;user-select:none}
+.back,.front{inset:0;isolation:isolate}
+.mini{position:absolute;left:0;top:0;width:210px;height:290px;margin:-145px 0 0 -105px;border-radius:18px;background:var(--brown);box-shadow:0 14px 24px #32221540}
+.orn{display:block;width:100%;height:100%}
+.orn path,.orn rect{fill:none;stroke:var(--caramel);stroke-width:2.5;stroke-linejoin:round}
+.card{left:150px;top:825px;width:780px;height:400px;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left}
+.sheet{position:absolute;inset:0;border-radius:26px;background:#fff;box-shadow:0 22px 50px #32221559}
+.under{background:#e6edf2;box-shadow:0 10px 26px #32221540}
+.face{padding:26px 52px 34px;display:flex;flex-direction:column;color:var(--brown)}
+.face b{font:italic 400 128px/1 InstrSerif,Georgia,serif;align-self:flex-start;padding:0 14px 0 6px;margin-left:-6px;background:linear-gradient(transparent 58%,#d9b897 58% 92%,transparent 92%)}
+.face p{font:400 56px/1.2 InstrSans,sans-serif;margin-top:18px;text-wrap:balance}
+.face small{font:400 32px/1 InstrSans,sans-serif;margin-top:auto;color:#6d5a4b}
+.cover{background:var(--brown);overflow:hidden}
